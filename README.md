@@ -1,104 +1,117 @@
 # AquaPulse AI
 
-**ভোরে মরা মাছ নয়, সন্ধ্যায় সতর্কবার্তা।** *Know tonight's oxygen risk before you sleep.*
+**Know tonight's oxygen risk before you sleep.**
 
-AquaPulse AI is a Bangla-first, mobile-first web app for fish farmers in Bangladesh. Every evening it warns the farmer if their pond is at risk of a **night-time oxygen crash** (low dissolved oxygen), explains why in plain Bangla, and tells them what to do: skip the evening feed, run the aerator, and so on. It needs no sensors. The planned system combines the weather forecast, a free "white plate test" of water clarity, a pond water photo and the farmer's feeding log.
+AquaPulse AI is a Bangla-first, mobile-first web app for fish farmers in Bangladesh. Every evening it warns farmers when their pond is likely to run low on dissolved oxygen during the night, explains why in plain Bangla, and tells them what to do, such as skipping the evening feed or running the aerator. It needs no sensors: the planned system combines weather forecasts, a white-plate water-clarity test, pond water photos and feeding logs.
 
-This repository is the **Round 1 submission for the Aethermind 2026 National Innovation Challenge**.
+Team **THUNDER**, Bangladesh University of Professionals
+Aethermind 2026 National Innovation Challenge · Category: Agro / Agritech · UN SDG Target 2.3
 
-> ### ⚠️ Round 1 static mockup — all data is mock data, no backend/AI code yet
-> - Frontend only. No backend, API routes, database, authentication or ML/AI code.
-> - No network calls to any API. Everything comes from [`data/mock.ts`](data/mock.ts).
-> - The water photo is shown as a **local preview only** and is never uploaded. The "analysis result" is mock data.
-> - The incoming call and SMS are simulations. No call or SMS is ever sent.
-> - The working model (an oxygen budget model plus an XGBoost correction with SHAP reasons) will be built in the 10-day build phase.
+## Links
+
+- Live prototype: https://aqua-pulse-five.vercel.app/
+- Video pitch: https://youtu.be/vbJeCIk78FQ
+- Pitch deck: https://drive.google.com/file/d/1vo-qyn2w9fsLOe2YQj6mkKTaUwRhW73y/view?usp=sharing
+- Repository: https://github.com/nightfury34631/AquaPulse
+
+## Current status: Round 1 static mockup
+
+This repository is our Round 1 submission. It is a **static frontend mockup only**:
+
+- No backend, API routes, database, authentication or AI/ML code.
+- All data comes from mock files (`data/mock.ts`); the app makes no API calls.
+- Voice-call and SMS alerts are simulated on screen.
+
+The working forecasting model, backend and alert system will be built during the 10-day build phase (11 to 20 December 2026), as the competition rules require.
 
 ## Screens
 
-| Route | Screen |
+| Screen | Route |
 |---|---|
-| `/` | Landing and onboarding |
-| `/setup` | Add pond form |
-| `/home` | **Farmer home: tonight's risk, reasons, actions** (main screen) |
-| `/home/timeline` | Hourly risk timeline (6 PM – 6 AM) and estimated oxygen trend |
-| `/log` | Daily log: feed, water photo, white plate test |
-| `/alerts` | Simulated incoming call, SMS preview, alert history |
-| `/morning` | Morning check-in question |
-| `/ponds` | Pond list and pond details with 14-day history |
-| `/dealer` | Feed dealer dashboard (desktop) |
-| `/about` | How it works (pipeline for judges) |
+| Landing page | `/` |
+| Pond setup | `/setup` |
+| Farmer home: tonight's risk (Safe, Watch, Danger) | `/home` |
+| Hourly oxygen-risk timeline | `/home/timeline` |
+| Daily log: feed, white-plate test, water photo | `/log` |
+| Alerts: Bangla voice call and SMS (simulated) | `/alerts` |
+| Morning check-in | `/morning` |
+| Pond history | `/ponds` |
+| Feed-dealer dashboard | `/dealer` |
+| How it works (for judges) | `/about` |
 
-**Demo mode (for the video):**
-- **Desktop:** the panel beside the phone has **অবস্থা বদলে দেখুন** (Safe / Watch / Danger). Each state switches the phone to the pond that has that state tonight (নতুন পুকুর / পূর্ব পুকুর / দক্ষিণ পুকুর), so the pond name and the risk always match. Quick-jump buttons open the alert call, the white plate test and the night timeline on the phone.
-- **Mobile:** add `?demo=1` to the URL (for example `/home?demo=1`) to show a small demo strip at the top of the home screen. It sits in the page flow and never covers content. Turn it off with `?demo=0` or from ⚙️.
+## Demo mode
 
-Bangla is the default language. Switch to English with the **বাংলা / EN** toggle in the desktop side panel, or from ⚙️ (settings) on any phone screen.
+- **Desktop:** a side panel switches between the Safe, Watch and Danger states.
+- **Mobile:** add `?demo=1` to any URL to show the demo strip, and `?demo=0` to hide it.
+- Bangla is the default language, with an English toggle.
 
 ## Tech stack
 
-- [Next.js 15](https://nextjs.org/) (App Router) + TypeScript, with `output: 'export'` for a fully static site
-- [Tailwind CSS 3](https://tailwindcss.com/)
-- [Recharts](https://recharts.org/) for the hourly risk chart
-- [lucide-react](https://lucide.dev/) for icons
-- **Hind Siliguri** font via `next/font/google`. It is downloaded at build time and self-hosted, so the browser makes no request to Google.
-- React state for app state, plus `localStorage` only for the language choice and demo mode
-- PWA manifest and icons. There is no service worker.
+- [Next.js](https://nextjs.org/) 15 with TypeScript (static export)
+- React and react-dom
+- [Tailwind CSS](https://tailwindcss.com/) 3
+- [Recharts](https://recharts.org/)
+- [lucide-react](https://lucide.dev/)
+- ESLint, PostCSS, Autoprefixer
+- Hind Siliguri font (SIL Open Font License 1.1)
+- PWA manifest (no service worker yet)
 
-## How to run
+## Running locally
 
-Requires Node.js 18.18 or newer.
+Requires Node.js 18.18 or later.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # static site in ./out
-npm run lint
+npm run dev     # start the development server at http://localhost:3000
+npm run build   # build the static site into out/
+npm run lint    # run ESLint
+npx serve out   # preview the static build
 ```
 
-To preview the static build locally, run `npx serve out`.
-
-**Deploy:** import the repository into [Vercel](https://vercel.com/). No configuration is needed, because `npm run build` produces the static `out/` folder.
+Deploys to [Vercel](https://vercel.com/) with no extra configuration.
 
 ## Project structure
 
+```text
+app/          Pages and routes (farmer screens are in the (farmer) route group)
+components/   Reusable UI components
+lib/          Helper functions
+data/         Mock data (data/mock.ts)
+public/       Static assets: icons, images, PWA manifest
+out/          Static build output (created by npm run build)
 ```
-app/            routes (farmer screens live in the (farmer) route group, which shares the phone frame)
-components/     RiskCard, ReasonChip, ActionChecklist, RiskTimelineChart, BottomNav, PhoneFrame,
-                IncomingCallOverlay, LangToggle, Toast, …
-lib/            i18n strings (bn/en) + useT hook, Bangla digit helpers, date and risk helpers
-data/           typed mock data (ponds, forecasts, alert history, feed logs, dealer ponds)
-public/         PWA manifest and icons
-```
 
-## AI tools and third-party libraries used
+## AI tools used
 
-**Runtime libraries**
+As required by Rule 7.2 of the Aethermind 2026 rulebook:
 
-| Library | Purpose | License |
-|---|---|---|
-| next | React framework (static export) | MIT |
-| react, react-dom | UI library | MIT |
-| recharts | Hourly risk and oxygen-trend charts | MIT |
-| lucide-react | Icons | ISC |
+- **Claude Code (Anthropic):** helped scaffold and write the frontend code.
+- **Google Antigravity:** used to build the frontend UI.
+- **Claude (Anthropic):** pitch deck design support, video editing support, subtitles, and the background music and sound effects (original, generated with code).
 
-**Development tools**
+## Other tools
 
-| Tool | Purpose | License |
-|---|---|---|
-| typescript | Type checking | Apache-2.0 |
-| tailwindcss, postcss, autoprefixer | Styling | MIT |
-| eslint, eslint-config-next, @eslint/eslintrc | Linting | MIT |
-| @types/react, @types/react-dom, @types/node | Type definitions | MIT |
+- **Microsoft PowerPoint:** pitch deck
+- **CapCut:** video editing
+- **OBS Studio:** screen recording of the prototype
+- **FFmpeg:** video and audio processing
+- **Vercel:** hosting
+- **Voice-over:** recorded by the team
 
-**Font:** Hind Siliguri (Google Fonts), under the SIL Open Font License 1.1.
+## Third-party content credits
 
-**AI coding assistants**
+Shown in the video and pitch deck, with sources credited on screen:
 
-- Claude Code (Anthropic) helped scaffold and write the frontend code in this repository.
-- _TODO (team): list any other AI tools used and what they were used for._
+- News reports: The Daily Star, Dhaka Tribune, The Business Standard
+- Fish-kill footage: Jamuna Television
 
-All illustrations (logo, pond scene, white plate diagram, district map) are original inline SVGs. All people, pond and place-specific data in the app are fictional.
+## Planned for the build phase (not in this repository yet)
+
+- Open-Meteo weather API
+- XGBoost (pond-level risk model)
+- SHAP (explaining each forecast)
+- OpenCV (water-colour classification from photos)
 
 ## License
 
-[MIT](LICENSE)
+This project is released under the [MIT License](LICENSE). Dependencies are licensed under MIT, ISC or Apache-2.0, and the Hind Siliguri font under the SIL Open Font License 1.1.
